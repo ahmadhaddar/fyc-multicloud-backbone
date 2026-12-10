@@ -1,0 +1,51 @@
+! Pare-feu SIEGE - VPN vers Azure (IKEv2, 1 tunnel, BGP)
+! S'ajoute a la configuration AWS, qui reste en place
+! Contient une cle : ne pas publier ce texte
+conf t
+crypto ikev2 policy 10
+ encryption aes-256
+ integrity sha256
+ group 2
+ prf sha256
+ lifetime seconds 28800
+crypto ikev2 enable outside
+crypto ipsec ikev2 ipsec-proposal AZURE-PROP
+ protocol esp encryption aes-256
+ protocol esp integrity sha-256
+crypto ipsec profile AZURE-PROFILE
+ set ikev2 ipsec-proposal AZURE-PROP
+ set security-association lifetime seconds 27000
+crypto ipsec df-bit clear-df outside
+sysopt connection tcpmss 1350
+group-policy AZURE-GP internal
+group-policy AZURE-GP attributes
+ vpn-tunnel-protocol ikev2
+tunnel-group ${ip_azure} type ipsec-l2l
+tunnel-group ${ip_azure} general-attributes
+ default-group-policy AZURE-GP
+tunnel-group ${ip_azure} ipsec-attributes
+ ikev2 remote-authentication pre-shared-key ${cle}
+ ikev2 local-authentication pre-shared-key ${cle}
+interface Tunnel3
+ nameif AZURE
+ security-level 0
+ ip address ${ip_tunnel_siege} 255.255.255.252
+ tunnel source interface outside
+ tunnel destination ${ip_azure}
+ tunnel mode ipsec ipv4
+ tunnel protection ipsec profile AZURE-PROFILE
+ no shutdown
+access-list AZURE-IN extended permit tcp host ${ip_bgp_azure} host ${ip_tunnel_siege} eq bgp
+access-group AZURE-IN in interface AZURE
+route AZURE ${ip_bgp_azure} 255.255.255.255 ${ip_tunnel_distant} 1
+router bgp ${asn_siege}
+ bgp log-neighbor-changes
+ address-family ipv4 unicast
+  neighbor ${ip_bgp_azure} remote-as ${asn_azure}
+  neighbor ${ip_bgp_azure} ebgp-multihop 255
+  neighbor ${ip_bgp_azure} timers 10 30 30
+  neighbor ${ip_bgp_azure} activate
+  network ${siege_reseau} mask ${siege_masque}
+ exit-address-family
+end
+write memory

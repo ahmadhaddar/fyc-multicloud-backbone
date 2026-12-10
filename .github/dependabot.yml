@@ -1,0 +1,12 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+  - package-ecosystem: terraform
+    directories:
+      - /labs/cp1-aws
+      - /labs/cp2-azure
+    schedule:
+      interval: monthly

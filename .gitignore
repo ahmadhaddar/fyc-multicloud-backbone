@@ -1,0 +1,13 @@
+# État et valeurs Terraform : contiennent des clés
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+*.tfplan
+.terraform/
+crash*.log
+
+# Configuration du pare-feu exportée : contient des clés
+config_asa*.txt
+
+.DS_Store
