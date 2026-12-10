@@ -1,5 +1,10 @@
 # Versions
 
+## v0.4.0
+
+- AWS testé en conditions réelles : déploiement, deux tunnels, BGP, ping, bascule d'un tunnel à l'autre, suppression
+- Guide et dépannage précisés
+
 ## v0.3.0
 
 - Google Cloud ajouté : le cas pratique 3 peut être recréé
