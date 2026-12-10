@@ -58,7 +58,7 @@ run "refuse_une_ipv6" {
   command = plan
 
   module {
-    source = "../../modules/azure"
+    source = "../modules/azure"
   }
 
   variables {
@@ -72,7 +72,7 @@ run "refuse_une_ip_privee" {
   command = plan
 
   module {
-    source = "../../modules/azure"
+    source = "../modules/azure"
   }
 
   variables {

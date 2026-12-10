@@ -7,6 +7,6 @@ updates:
   - package-ecosystem: terraform
     directories:
       - /cas-pratique-1-aws
-      - /labs/cp2-azure
+      - /cas-pratique-2-azure
     schedule:
       interval: monthly
