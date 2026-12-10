@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Prépare AWS CloudShell : installe Terraform et place les fichiers lourds dans /tmp.
-# À lancer avec : source scripts/preparer-cloudshell.sh
+# À lancer depuis la racine du dépôt, avec : source scripts/preparer-cloudshell.sh
+# À relancer à chaque nouvelle session CloudShell, puis refaire terraform init.
 
 TF_VERSION="1.17.3"
 

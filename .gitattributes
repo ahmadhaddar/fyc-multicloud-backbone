@@ -1,0 +1,3 @@
+# Fins de ligne Linux partout : le script doit marcher dans CloudShell
+* text=auto eol=lf
+*.zip binary
