@@ -59,7 +59,7 @@ terraform output -raw config_asa
 
 La commande affiche la configuration complète, avec vos adresses et vos clés. La coller dans la console de SIEGE, après `enable`.
 
-Si le pare-feu contient encore les tunnels d'un ancien déploiement, voir d'abord [Remettre le pare-feu à zéro](docs/pare-feu.md).
+Si le pare-feu contient encore les tunnels d'un ancien déploiement, voir d'abord [Remettre le pare-feu à zéro](siege/changer-de-deploiement.md).
 
 ### 5. Vérifier
 

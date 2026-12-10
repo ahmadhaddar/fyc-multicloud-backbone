@@ -1,0 +1,29 @@
+! ============================================================
+! Cas pratique HDDX - Partie 1 : Monter le labo
+! Pare-feu SIEGE (Cisco ASAv) - configuration de depart
+! enable (mot de passe vide), conf t, puis coller ce bloc
+! Si l'ASA demande "anonymous reporting", repondre N
+! ============================================================
+hostname SIEGE
+interface GigabitEthernet0/0
+ nameif outside
+ security-level 0
+ ip address 10.199.199.2 255.255.255.0
+ no shutdown
+interface GigabitEthernet0/1
+ nameif inside
+ security-level 100
+ ip address 192.168.10.1 255.255.255.0
+ no shutdown
+route outside 0.0.0.0 0.0.0.0 10.199.199.1
+object network LAN-SIEGE
+ subnet 192.168.10.0 255.255.255.0
+ nat (inside,outside) dynamic interface
+policy-map global_policy
+ class inspection_default
+  inspect icmp
+dns domain-lookup outside
+dns server-group DefaultDNS
+ name-server 8.8.8.8
+end
+write memory

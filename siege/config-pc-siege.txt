@@ -1,0 +1,6 @@
+# Cas pratique HDDX - PC-Siege (VPCS)
+# A taper dans la console du VPCS
+ip 192.168.10.10 255.255.255.0 192.168.10.1
+ip dns 8.8.8.8
+save
+# Test : ping 8.8.8.8

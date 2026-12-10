@@ -1,0 +1,15 @@
+# ============================================================
+# Cas pratique HDDX - Reseau Cloud9 (pnet9) en NAT sur l'hote EVE-NG
+# 1. nano /etc/network/interfaces
+# 2. Supprimer le bloc "iface pnet9" existant et coller celui-ci
+# 3. ifup --force pnet9
+# 4. Verifier : ip addr show pnet9  -> 10.199.199.1/24
+# ============================================================
+auto pnet9
+iface pnet9 inet static
+    bridge_ports none
+    bridge_stp off
+    address 10.199.199.1
+    netmask 255.255.255.0
+    post-up echo 1 > /proc/sys/net/ipv4/ip_forward
+    post-up iptables -t nat -A POSTROUTING -s 10.199.199.0/24 -o pnet0 -j MASQUERADE

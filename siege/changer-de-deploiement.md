@@ -1,4 +1,4 @@
-# Remettre le pare-feu à zéro
+# Retirer un ancien déploiement du pare-feu
 
 À chaque déploiement, les IP publiques des passerelles et les clés changent. Si SIEGE contient encore un ancien déploiement, on retire l'ancienne configuration avant de coller la nouvelle.
 
@@ -44,13 +44,3 @@ end
 ```
 
 Coller ensuite la sortie de `terraform output -raw config_asa`.
-
-# Dépannage
-
-**`terraform apply` refuse `ip_box`** : l'adresse est en IPv6 ou privée. Utiliser `curl -4 ifconfig.me`.
-
-**Le tunnel ne monte pas** : c'est le pare-feu qui lance la connexion. Vérifier d'abord que PC-Siege sort sur Internet, puis que l'IP publique de la box n'a pas changé depuis le déploiement.
-
-**`no space left on device` dans CloudShell** : lancer `source scripts/preparer-cloudshell.sh`, qui place les fichiers lourds de Terraform dans `/tmp`.
-
-**CloudShell s'est fermé** : relancer le script, puis `terraform init`. L'état du déploiement est toujours là, il est dans votre dossier personnel.
