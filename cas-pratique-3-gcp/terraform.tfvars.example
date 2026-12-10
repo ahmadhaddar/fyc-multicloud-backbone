@@ -1,0 +1,6 @@
+# Copier ce fichier : cp terraform.tfvars.example terraform.tfvars
+# Puis remplacer la valeur par la vôtre (curl -4 ifconfig.me depuis l'hôte EVE-NG)
+ip_box = "203.0.113.10"
+
+# Facultatif : autre région
+# region = "europe-west9"

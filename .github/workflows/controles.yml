@@ -10,8 +10,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: controles-${{ github.ref }}
-  cancel-in-progress: true
+  group: controles-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   terraform:
@@ -21,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lab: [cas-pratique-1-aws, cas-pratique-2-azure]
+        lab: [cas-pratique-1-aws, cas-pratique-2-azure, cas-pratique-3-gcp]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

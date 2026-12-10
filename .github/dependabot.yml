@@ -8,5 +8,6 @@ updates:
     directories:
       - /cas-pratique-1-aws
       - /cas-pratique-2-azure
+      - /cas-pratique-3-gcp
     schedule:
       interval: monthly
