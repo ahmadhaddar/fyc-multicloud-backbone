@@ -7,3 +7,7 @@
 **`no space left on device` dans CloudShell** : lancer `source scripts/preparer-cloudshell.sh`, qui place les fichiers lourds de Terraform dans `/tmp`.
 
 **CloudShell s'est fermé** : relancer le script, puis `terraform init`. L'état du déploiement est toujours là, il est dans votre dossier personnel.
+
+**`WARNING: Ignoring duplicate transform sets` en collant la configuration** : sans conséquence. Ce réglage était déjà sur SIEGE.
+
+**`show bgp summary` affiche `Idle`** : attendre une à deux minutes après le collage. Si rien ne change, SIEGE pointe sans doute vers un ancien déploiement : voir [changer-de-deploiement.md](siege/changer-de-deploiement.md).

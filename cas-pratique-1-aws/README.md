@@ -1,6 +1,6 @@
 # Cas pratique 1 : AWS
 
-Recrée tout le côté AWS du TP, en 5 minutes environ : le VPC, la passerelle VPN, les deux tunnels IPsec avec BGP et l'instance HDDX-EC2.
+Recrée tout le côté AWS du TP, en 6 minutes environ : le VPC, la passerelle VPN, les deux tunnels IPsec avec BGP et l'instance HDDX-EC2.
 
 **À utiliser** si vous avez déjà fait le cas pratique 1 et supprimé vos ressources. Si vous le découvrez, faites-le d'abord à la main dans la console AWS : c'est le but du TP.
 
@@ -57,7 +57,7 @@ show bgp summary
 show route bgp
 ```
 
-Il faut deux voisins BGP établis et la route `10.10.0.0/16`. Puis, dans CloudShell, `terraform output ip_privee_ec2` donne l'adresse à pinguer depuis PC-Siege.
+Il faut deux SA à l'état `MM_ACTIVE`, deux voisins BGP avec `1` dans la dernière colonne, et la route `10.10.0.0/16`. Puis, dans CloudShell, `terraform output ip_privee_ec2` donne l'adresse à pinguer depuis PC-Siege.
 
 ## 6. Supprimer
 
