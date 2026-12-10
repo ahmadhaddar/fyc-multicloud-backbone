@@ -43,4 +43,24 @@ clear configure tunnel-group <ANCIENNE_IP_AZURE>
 end
 ```
 
+## Retirer Google Cloud
+
+```
+conf t
+router bgp 65000
+ address-family ipv4 unicast
+  no neighbor <ANCIEN_VOISIN_TUN1>
+  no neighbor <ANCIEN_VOISIN_TUN2>
+ exit-address-family
+no interface Tunnel4
+no interface Tunnel5
+clear configure access-list GCP-TUN1-IN
+clear configure access-list GCP-TUN2-IN
+clear configure tunnel-group <ANCIENNE_IP_GCP_TUN1>
+clear configure tunnel-group <ANCIENNE_IP_GCP_TUN2>
+end
+```
+
+## Ensuite
+
 Coller ensuite la sortie de `terraform output -raw config_asa`.
