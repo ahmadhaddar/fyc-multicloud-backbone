@@ -21,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lab: [cp1-aws, cp2-azure]
+        lab: [cas-pratique-1-aws, labs/cp2-azure]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -33,13 +33,13 @@ jobs:
       - name: Format
         run: terraform fmt -check -recursive -diff
       - name: Initialisation
-        working-directory: labs/${{ matrix.lab }}
+        working-directory: ${{ matrix.lab }}
         run: terraform init -backend=false -lockfile=readonly -input=false
       - name: Validation
-        working-directory: labs/${{ matrix.lab }}
+        working-directory: ${{ matrix.lab }}
         run: terraform validate
       - name: Tests
-        working-directory: labs/${{ matrix.lab }}
+        working-directory: ${{ matrix.lab }}
         run: terraform test
 
   qualite:

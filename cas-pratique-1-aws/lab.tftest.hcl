@@ -35,7 +35,7 @@ run "refuse_une_ipv6" {
   command = plan
 
   module {
-    source = "../../modules/aws"
+    source = "../modules/aws"
   }
 
   variables {
@@ -49,7 +49,7 @@ run "refuse_une_ip_privee" {
   command = plan
 
   module {
-    source = "../../modules/aws"
+    source = "../modules/aws"
   }
 
   variables {
