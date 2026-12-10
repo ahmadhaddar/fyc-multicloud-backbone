@@ -1,0 +1,79 @@
+! Pare-feu SIEGE - VPN vers Google Cloud (IKEv2, 2 tunnels, BGP)
+! S'ajoute aux configurations AWS et Azure, qui restent en place
+! Contient des cles : ne pas publier ce texte
+conf t
+! Policy 20 et non 10 : la policy 10 sert a Azure (groupe 2), il ne faut pas l'ecraser
+crypto ikev2 policy 20
+ encryption aes-256
+ integrity sha256
+ group 14
+ prf sha256
+ lifetime seconds 36000
+crypto ikev2 enable outside
+crypto ipsec ikev2 ipsec-proposal GCP-PROP
+ protocol esp encryption aes-256
+ protocol esp integrity sha-256
+crypto ipsec profile GCP-PROFILE
+ set ikev2 ipsec-proposal GCP-PROP
+ set pfs group14
+ set security-association lifetime seconds 10800
+crypto ipsec df-bit clear-df outside
+sysopt connection tcpmss 1350
+mtu outside 1460
+group-policy GCP-GP internal
+group-policy GCP-GP attributes
+ vpn-tunnel-protocol ikev2
+tunnel-group ${ip_gcp_tun1} type ipsec-l2l
+tunnel-group ${ip_gcp_tun1} general-attributes
+ default-group-policy GCP-GP
+tunnel-group ${ip_gcp_tun1} ipsec-attributes
+ ikev2 remote-authentication pre-shared-key ${cle_tun1}
+ ikev2 local-authentication pre-shared-key ${cle_tun1}
+tunnel-group ${ip_gcp_tun2} type ipsec-l2l
+tunnel-group ${ip_gcp_tun2} general-attributes
+ default-group-policy GCP-GP
+tunnel-group ${ip_gcp_tun2} ipsec-attributes
+ ikev2 remote-authentication pre-shared-key ${cle_tun2}
+ ikev2 local-authentication pre-shared-key ${cle_tun2}
+interface Tunnel4
+ nameif GCP-TUN1
+ security-level 0
+ ip address ${ip_siege_tun1} 255.255.255.252
+ tunnel source interface outside
+ tunnel destination ${ip_gcp_tun1}
+ tunnel mode ipsec ipv4
+ tunnel protection ipsec profile GCP-PROFILE
+ no shutdown
+interface Tunnel5
+ nameif GCP-TUN2
+ security-level 0
+ ip address ${ip_siege_tun2} 255.255.255.252
+ tunnel source interface outside
+ tunnel destination ${ip_gcp_tun2}
+ tunnel mode ipsec ipv4
+ tunnel protection ipsec profile GCP-PROFILE
+ no shutdown
+access-list GCP-TUN1-IN extended permit tcp host ${voisin_bgp_tun1} host ${ip_siege_tun1} eq bgp
+access-group GCP-TUN1-IN in interface GCP-TUN1
+access-list GCP-TUN2-IN extended permit tcp host ${voisin_bgp_tun2} host ${ip_siege_tun2} eq bgp
+access-group GCP-TUN2-IN in interface GCP-TUN2
+route-map GCP-TUN2-OUT permit 10
+ set as-path prepend ${asn_siege} ${asn_siege} ${asn_siege}
+ set metric 200
+route-map GCP-TUN2-IN permit 10
+ set local-preference 50
+router bgp ${asn_siege}
+ bgp log-neighbor-changes
+ address-family ipv4 unicast
+  neighbor ${voisin_bgp_tun1} remote-as ${asn_gcp}
+  neighbor ${voisin_bgp_tun1} timers 10 30 30
+  neighbor ${voisin_bgp_tun1} activate
+  neighbor ${voisin_bgp_tun2} remote-as ${asn_gcp}
+  neighbor ${voisin_bgp_tun2} timers 10 30 30
+  neighbor ${voisin_bgp_tun2} activate
+  neighbor ${voisin_bgp_tun2} route-map GCP-TUN2-OUT out
+  neighbor ${voisin_bgp_tun2} route-map GCP-TUN2-IN in
+  network ${siege_reseau} mask ${siege_masque}
+ exit-address-family
+end
+write memory

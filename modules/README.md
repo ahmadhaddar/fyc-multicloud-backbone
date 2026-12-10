@@ -6,6 +6,7 @@
 |---|---|
 | `aws` | VPC, passerelle VPN, deux tunnels, instance de test |
 | `azure` | Réseau virtuel, passerelle VPN, un tunnel, machine de test |
+| `gcp` | VPC, passerelle HA VPN, deux tunnels, machine de test |
 
 Dans chaque dossier :
 
