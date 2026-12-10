@@ -1,5 +1,10 @@
 # Versions
 
+## v0.3.0
+
+- Google Cloud ajouté : le cas pratique 3 peut être recréé
+- Pare-feu : Google Cloud a sa propre policy IKEv2 et n'écrase plus celle d'Azure
+
 ## v0.2.0
 
 - Un dossier par cas pratique, avec son guide
