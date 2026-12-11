@@ -28,7 +28,6 @@ tunnel-group ${ip_azure} ipsec-attributes
  ikev2 local-authentication pre-shared-key ${cle}
 interface Tunnel3
  nameif AZURE
- security-level 0
  ip address ${ip_tunnel_siege} 255.255.255.252
  tunnel source interface outside
  tunnel destination ${ip_azure}

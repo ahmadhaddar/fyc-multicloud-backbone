@@ -37,7 +37,6 @@ tunnel-group ${ip_gcp_tun2} ipsec-attributes
  ikev2 local-authentication pre-shared-key ${cle_tun2}
 interface Tunnel4
  nameif GCP-TUN1
- security-level 0
  ip address ${ip_siege_tun1} 255.255.255.252
  tunnel source interface outside
  tunnel destination ${ip_gcp_tun1}
@@ -46,7 +45,6 @@ interface Tunnel4
  no shutdown
 interface Tunnel5
  nameif GCP-TUN2
- security-level 0
  ip address ${ip_siege_tun2} 255.255.255.252
  tunnel source interface outside
  tunnel destination ${ip_gcp_tun2}
