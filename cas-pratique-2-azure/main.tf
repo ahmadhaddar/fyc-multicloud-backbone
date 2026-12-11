@@ -4,4 +4,6 @@ module "azure" {
   ip_box  = var.ip_box
   region  = var.region
   vm_size = var.vm_size
+
+  ssh_public_key = var.ssh_public_key
 }

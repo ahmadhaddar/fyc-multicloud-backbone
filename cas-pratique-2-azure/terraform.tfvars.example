@@ -5,3 +5,6 @@ ip_box = "203.0.113.10"
 # Facultatif : autre région ou autre taille de VM
 # region  = "francecentral"
 # vm_size = "Standard_B1s"
+
+# Facultatif : clé publique de PC-Linux, pour se connecter à la VM en SSH
+# ssh_public_key = "ssh-ed25519 AAAA... hddx@pc-linux"

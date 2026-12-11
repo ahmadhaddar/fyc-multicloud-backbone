@@ -61,6 +61,12 @@ variable "instance_type" {
   description = "Type de l'instance de test"
 }
 
+variable "ssh_public_key" {
+  type        = string
+  default     = ""
+  description = "Clé publique SSH de PC-Linux (cat ~/.ssh/id_ed25519.pub). Vide : pas de connexion SSH possible"
+}
+
 variable "tags" {
   type        = map(string)
   default     = {}

@@ -64,10 +64,10 @@ resource "aws_vpn_connection" "hddx" {
   tags                = merge(local.tags, { Name = "HDDX-VPN" })
 }
 
-# --- Instance de test, sans IP publique : on la ping, on ne s'y connecte pas
+# --- Instance de test, sans IP publique : on la joint depuis le siège par le VPN
 resource "aws_security_group" "hddx" {
   name        = "HDDX-SG"
-  description = "ICMP depuis le reseau du siege"
+  description = "ICMP, SSH et HTTP depuis le reseau du siege"
   vpc_id      = aws_vpc.hddx.id
   tags        = merge(local.tags, { Name = "HDDX-SG" })
 }
@@ -81,6 +81,31 @@ resource "aws_vpc_security_group_ingress_rule" "icmp" {
   cidr_ipv4         = var.siege_cidr
 }
 
+resource "aws_vpc_security_group_ingress_rule" "ssh" {
+  security_group_id = aws_security_group.hddx.id
+  description       = "SSH depuis le siege"
+  ip_protocol       = "tcp"
+  from_port         = 22
+  to_port           = 22
+  cidr_ipv4         = var.siege_cidr
+}
+
+resource "aws_vpc_security_group_ingress_rule" "http" {
+  security_group_id = aws_security_group.hddx.id
+  description       = "HTTP depuis le siege"
+  ip_protocol       = "tcp"
+  from_port         = 80
+  to_port           = 80
+  cidr_ipv4         = var.siege_cidr
+}
+
+resource "aws_key_pair" "hddx" {
+  count      = var.ssh_public_key == "" ? 0 : 1
+  key_name   = "HDDX-CLE"
+  public_key = var.ssh_public_key
+  tags       = merge(local.tags, { Name = "HDDX-CLE" })
+}
+
 data "aws_ssm_parameter" "al2023" {
   name = "/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64"
 }
@@ -91,6 +116,10 @@ resource "aws_instance" "hddx" {
   subnet_id                   = aws_subnet.hddx.id
   vpc_security_group_ids      = [aws_security_group.hddx.id]
   associate_public_ip_address = false
+  key_name                    = var.ssh_public_key == "" ? null : aws_key_pair.hddx[0].key_name
+
+  # Petit serveur web sans installation : le sous-réseau n'a pas d'accès Internet
+  user_data_base64 = base64encode(templatefile("${path.module}/serveur-web.sh.tftpl", { nom = "AWS" }))
 
   metadata_options {
     http_tokens = "required"

@@ -14,3 +14,9 @@ variable "vm_size" {
   default     = "Standard_B1s"
   description = "Taille de la VM de test"
 }
+
+variable "ssh_public_key" {
+  type        = string
+  default     = ""
+  description = "Clé publique SSH de PC-Linux (cat ~/.ssh/id_ed25519.pub), facultative"
+}

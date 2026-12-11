@@ -101,8 +101,8 @@ resource "azurerm_virtual_network_gateway_connection" "hddx" {
   tags                       = local.tags
 }
 
-# --- VM de test, sans IP publique : on la ping, on ne s'y connecte pas.
-# La clé SSH est obligatoire pour créer la VM, elle n'est affichée nulle part.
+# --- VM de test, sans IP publique : on la joint depuis le siège par le VPN.
+# Sans clé fournie, Terraform en génère une qui n'est affichée nulle part.
 resource "tls_private_key" "vm" {
   algorithm = "RSA"
   rsa_bits  = 4096
@@ -144,8 +144,11 @@ resource "azurerm_linux_virtual_machine" "hddx" {
 
   admin_ssh_key {
     username   = "hddxadmin"
-    public_key = tls_private_key.vm.public_key_openssh
+    public_key = var.ssh_public_key == "" ? tls_private_key.vm.public_key_openssh : var.ssh_public_key
   }
+
+  # Petit serveur web sans installation : le sous-réseau n'a pas d'accès Internet
+  custom_data = base64encode(templatefile("${path.module}/serveur-web.sh.tftpl", { nom = "Azure" }))
 
   os_disk {
     caching              = "ReadWrite"

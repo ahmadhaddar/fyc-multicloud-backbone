@@ -8,3 +8,9 @@ variable "region" {
   default     = "eu-north-1"
   description = "Région AWS"
 }
+
+variable "ssh_public_key" {
+  type        = string
+  default     = ""
+  description = "Clé publique SSH de PC-Linux (cat ~/.ssh/id_ed25519.pub), facultative"
+}

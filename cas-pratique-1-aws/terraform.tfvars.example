@@ -4,3 +4,6 @@ ip_box = "203.0.113.10"
 
 # Facultatif : autre région AWS
 # region = "eu-north-1"
+
+# Facultatif (cas pratique 2) : clé publique de PC-Linux, pour se connecter à l'instance en SSH
+# ssh_public_key = "ssh-ed25519 AAAA... hddx@pc-linux"

@@ -78,3 +78,9 @@ variable "tags" {
   default     = {}
   description = "Étiquettes ajoutées aux ressources"
 }
+
+variable "ssh_public_key" {
+  type        = string
+  default     = ""
+  description = "Clé publique SSH de PC-Linux (cat ~/.ssh/id_ed25519.pub). Vide : une clé est générée et jamais affichée"
+}
