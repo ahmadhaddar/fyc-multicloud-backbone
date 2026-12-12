@@ -15,6 +15,11 @@ run "deploiement" {
     condition     = strcontains(output.config_asa, "crypto ikev2 policy 20") && !strcontains(output.config_asa, "crypto ikev2 policy 10")
     error_message = "La policy 10 est celle d'Azure : Google Cloud ne doit pas l'écraser."
   }
+
+  assert {
+    condition     = !strcontains(output.config_asa, "security-level")
+    error_message = "Les interfaces Tunnel n'acceptent pas security-level sur l'ASA 9.8."
+  }
 }
 
 run "refuse_une_ipv6" {

@@ -29,9 +29,9 @@ resource "google_compute_subnetwork" "hddx" {
   ip_cidr_range = var.subnet_cidr
 }
 
-# Par défaut, un VPC refuse tout ce qui entre : on ouvre seulement le ping depuis le siège
-resource "google_compute_firewall" "icmp" {
-  name          = "hddx-allow-icmp"
+# Par défaut, un VPC refuse tout ce qui entre : on ouvre le ping, SSH et le web depuis le siège
+resource "google_compute_firewall" "siege" {
+  name          = "hddx-allow-siege"
   network       = google_compute_network.hddx.name
   direction     = "INGRESS"
   source_ranges = [var.siege_cidr]
@@ -39,6 +39,16 @@ resource "google_compute_firewall" "icmp" {
   allow {
     protocol = "icmp"
   }
+
+  allow {
+    protocol = "tcp"
+    ports    = ["22", "80"]
+  }
+}
+
+moved {
+  from = google_compute_firewall.icmp
+  to   = google_compute_firewall.siege
 }
 
 # --- Passerelle VPN et pare-feu du siège
@@ -106,7 +116,7 @@ resource "google_compute_router_peer" "hddx" {
   advertised_route_priority = 100
 }
 
-# --- VM de test, sans IP externe : on la ping, on ne s'y connecte pas
+# --- VM de test, sans IP externe : un petit serveur web, et SSH avec la clé de PC-Linux
 resource "google_compute_instance" "hddx" {
   name         = "hddx-vm"
   machine_type = var.machine_type
@@ -122,9 +132,13 @@ resource "google_compute_instance" "hddx" {
     subnetwork = google_compute_subnetwork.hddx.id
   }
 
-  metadata = {
-    block-project-ssh-keys = "true"
-  }
+  metadata = merge(
+    {
+      block-project-ssh-keys = "true"
+      startup-script         = templatefile("${path.module}/serveur-web.sh.tftpl", { nom = "Google Cloud" })
+    },
+    var.ssh_public_key == "" ? {} : { ssh-keys = "hddx:${var.ssh_public_key}" }
+  )
 
   shielded_instance_config {
     enable_secure_boot          = true

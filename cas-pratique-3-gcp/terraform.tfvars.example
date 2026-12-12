@@ -2,5 +2,8 @@
 # Puis remplacer la valeur par la vôtre (curl -4 ifconfig.me depuis l'hôte EVE-NG)
 ip_box = "203.0.113.10"
 
+# Clé publique de PC-Linux, pour se connecter en SSH (utilisateur hddx)
+# ssh_public_key = "ssh-ed25519 AAAA... hddx@pc-linux"
+
 # Facultatif : autre région
 # region = "europe-west9"

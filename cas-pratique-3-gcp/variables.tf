@@ -8,3 +8,9 @@ variable "region" {
   default     = "europe-west9"
   description = "Région Google Cloud"
 }
+
+variable "ssh_public_key" {
+  type        = string
+  default     = ""
+  description = "Clé publique SSH de PC-Linux (cat ~/.ssh/id_ed25519.pub)"
+}

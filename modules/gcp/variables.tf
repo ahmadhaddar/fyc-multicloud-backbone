@@ -60,3 +60,9 @@ variable "machine_type" {
   default     = "e2-micro"
   description = "Type de la VM de test"
 }
+
+variable "ssh_public_key" {
+  type        = string
+  default     = ""
+  description = "Clé publique SSH de PC-Linux (cat ~/.ssh/id_ed25519.pub), pour l'utilisateur hddx. Vide : pas de connexion SSH possible"
+}

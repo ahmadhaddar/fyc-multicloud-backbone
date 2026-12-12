@@ -12,7 +12,7 @@ Ce dossier ne sert pas à faire le TP à votre place : il permet de le retrouver
 
 ## Vous l'avez déjà fait et vous voulez le recréer
 
-Il recrée le VPC, la passerelle HA VPN, les deux tunnels IKEv2 avec BGP et la machine hddx-vm, en 5 minutes environ.
+Il recrée le VPC, la passerelle HA VPN, les deux tunnels IKEv2 avec BGP et la machine hddx-vm, en 5 minutes environ. La VM démarre avec un petit serveur web et accepte la clé de PC-Linux si vous la mettez dans `ssh_public_key`.
 
 Il faut un projet Google Cloud avec la facturation activée. Dans Google Cloud Shell :
 
@@ -34,7 +34,7 @@ Configurer SIEGE avec le texte affiché par :
 terraform output -raw config_asa
 ```
 
-Il s'ajoute aux configurations AWS et Azure, qui restent en place.
+Il s'ajoute aux configurations AWS et Azure, qui restent en place. Si la route `10.30.1.0/24` passe par le tunnel 2 alors que les deux tunnels sont établis, lancer `clear bgp 169.254.11.1 soft in` : la route-map du tunnel 2 s'applique alors aux routes déjà reçues.
 
 ## Vérifier
 
@@ -46,7 +46,7 @@ show bgp summary
 show route bgp
 ```
 
-Il faut deux SA de plus à l'état READY, deux voisins de plus et la route `10.30.1.0/24`. `terraform output ip_privee_vm` donne l'adresse de la VM à tester depuis le siège.
+Il faut deux SA de plus à l'état READY, deux voisins de plus et la route `10.30.1.0/24`. `terraform output ip_privee_vm` donne l'adresse de la VM : depuis PC-Linux, `curl http://<adresse>` et `ssh hddx@<adresse>`.
 
 ## Supprimer
 

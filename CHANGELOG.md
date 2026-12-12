@@ -6,7 +6,10 @@
 - Guide et dépannage précisés
 - Pare-feu : plus de `security-level` sur les interfaces tunnel, refusé par l'ASAv 9.8
 - Siège : PC-Linux, une petite Debian pour tester en web et en SSH
-- Instances AWS et Azure : petit serveur web et clé SSH de PC-Linux
+- Instances AWS, Azure et Google Cloud : petit serveur web et clé SSH de PC-Linux
+- Google Cloud testé en conditions réelles : deux tunnels, BGP, bascule, panne de clé, panne de pare-feu
+- Google Cloud : la règle de pare-feu s'appelle hddx-allow-siege et ouvre aussi SSH et le web
+- Pare-feu : les route-maps du tunnel 2 sont posées avant l'activation du voisin BGP
 
 ## v0.3.0
 
