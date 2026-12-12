@@ -9,6 +9,7 @@
 - Instances AWS, Azure et Google Cloud : petit serveur web et clé SSH de PC-Linux
 - Google Cloud testé en conditions réelles : deux tunnels, BGP, bascule, panne de clé, panne de pare-feu
 - Google Cloud : la règle de pare-feu s'appelle hddx-allow-siege et ouvre aussi SSH et le web
+- Pare-feu : la policy IKEv2 de Google Cloud passe en 5, avant celle d'Azure, pour négocier le groupe 14
 - Pare-feu : les route-maps du tunnel 2 sont posées avant l'activation du voisin BGP
 
 ## v0.3.0

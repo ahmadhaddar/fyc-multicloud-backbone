@@ -12,7 +12,7 @@ run "deploiement" {
   }
 
   assert {
-    condition     = strcontains(output.config_asa, "crypto ikev2 policy 20") && !strcontains(output.config_asa, "crypto ikev2 policy 10")
+    condition     = strcontains(output.config_asa, "crypto ikev2 policy 5") && !strcontains(output.config_asa, "crypto ikev2 policy 10")
     error_message = "La policy 10 est celle d'Azure : Google Cloud ne doit pas l'écraser."
   }
 

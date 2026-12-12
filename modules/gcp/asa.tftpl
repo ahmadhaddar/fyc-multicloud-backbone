@@ -2,8 +2,9 @@
 ! S'ajoute aux configurations AWS et Azure, qui restent en place
 ! Contient des cles : ne pas publier ce texte
 conf t
-! Policy 20 et non 10 : la policy 10 sert a Azure (groupe 2), il ne faut pas l'ecraser
-crypto ikev2 policy 20
+! Policy 5 : la 10 sert a Azure (groupe 2), il ne faut pas l'ecraser. L'ASA propose ses policies
+! dans l'ordre des numeros : avec un numero plus petit que 10, Google Cloud negocie le groupe 14
+crypto ikev2 policy 5
  encryption aes-256
  integrity sha256
  group 14
