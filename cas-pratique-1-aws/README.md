@@ -27,7 +27,7 @@ cp terraform.tfvars.example terraform.tfvars
 nano terraform.tfvars
 ```
 
-C'est le seul fichier à modifier. Git l'ignore, il reste chez vous.
+C'est le seul fichier à modifier : votre IP publique, et, à partir du cas pratique 2, la clé publique de PC-Linux sur la ligne `ssh_public_key`. Git l'ignore, il reste chez vous.
 
 ## 3. Déployer
 
@@ -57,7 +57,7 @@ show bgp summary
 show route bgp
 ```
 
-Il faut deux SA à l'état `MM_ACTIVE`, deux voisins BGP avec `1` dans la dernière colonne, et la route `10.10.0.0/16`. Puis, dans CloudShell, `terraform output ip_privee_ec2` donne l'adresse à pinguer depuis PC-Siege.
+Il faut deux SA à l'état `MM_ACTIVE`, deux voisins BGP avec `1` dans la dernière colonne, et la route `10.10.0.0/16`. Puis, dans CloudShell, `terraform output ip_privee_ec2` donne l'adresse de l'instance : la pinguer depuis PC-Siege, ou, depuis PC-Linux, `curl http://<adresse>` et `ssh ec2-user@<adresse>` si la clé de PC-Linux est dans `ssh_public_key`.
 
 ## 6. Supprimer
 

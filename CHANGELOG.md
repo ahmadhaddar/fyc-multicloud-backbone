@@ -4,6 +4,9 @@
 
 - AWS testé en conditions réelles : déploiement, deux tunnels, BGP, ping, bascule d'un tunnel à l'autre, suppression
 - Guide et dépannage précisés
+- Pare-feu : plus de `security-level` sur les interfaces tunnel, refusé par l'ASAv 9.8
+- Siège : PC-Linux, une petite Debian pour tester en web et en SSH
+- Instances AWS et Azure : petit serveur web et clé SSH de PC-Linux
 
 ## v0.3.0
 

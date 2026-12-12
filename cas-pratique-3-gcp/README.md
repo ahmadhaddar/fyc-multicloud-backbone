@@ -46,7 +46,7 @@ show bgp summary
 show route bgp
 ```
 
-Il faut deux SA de plus à l'état READY, deux voisins de plus et la route `10.30.1.0/24`. `terraform output ip_privee_vm` donne l'adresse à pinguer depuis PC-Siege.
+Il faut deux SA de plus à l'état READY, deux voisins de plus et la route `10.30.1.0/24`. `terraform output ip_privee_vm` donne l'adresse de la VM à tester depuis le siège.
 
 ## Supprimer
 

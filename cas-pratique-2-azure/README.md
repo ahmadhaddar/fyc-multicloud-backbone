@@ -44,7 +44,7 @@ show bgp summary
 show route bgp
 ```
 
-Il faut une SA à l'état READY, un voisin de plus et la route `10.20.0.0/16`. `terraform output ip_privee_vm` donne l'adresse à pinguer depuis PC-Siege.
+Il faut une SA à l'état READY, un voisin de plus et la route `10.20.0.0/16`. `terraform output ip_privee_vm` donne l'adresse de la VM : depuis PC-Linux, `curl http://<adresse>` et `ssh hddxadmin@<adresse>` si la clé de PC-Linux est dans `ssh_public_key`.
 
 ## Supprimer
 
